@@ -155,7 +155,7 @@ var eaId=(new URLSearchParams(location.search).get('a')||'').replace(/[^a-z0-9\-
 if(!eaId){ eaMsg('Invalid album link. Please check your link.'); }
 else{
   var sc=document.createElement('script');
-  sc.src='albums/'+eaId+'.js';
+  sc.src='albums/'+eaId+'.js?v='+Date.now();
   sc.onload=function(){
     if(!window.ALBUM){ eaMsg('Album not found.'); return; }
     ALBUM=window.ALBUM;
@@ -163,7 +163,7 @@ else{
     document.getElementById('eaAlbumTitle').textContent=ALBUM.title||'E-Album';
     var th=document.getElementById('eaThanks'); var tt=ALBUM.customer?('Thanks '+ALBUM.customer):(ALBUM.thanks||''); if(tt){ th.textContent=tt; th.style.display='block'; }
     document.getElementById('eaTeaserImg').src=ALBUM.displayCover||ALBUM.cover||ALBUM.front;
-    if(ALBUM.passwordHash && sessionStorage.getItem('ea-unlock-'+eaId)!=='1'){
+    if(ALBUM.passwordHash){
       document.getElementById('eaLock').style.display='block';
     }else{
       document.getElementById('eaMain').style.display='block';
@@ -192,7 +192,6 @@ function eaUnlock(){
   var pw=document.getElementById('eaPw').value;
   sha256hex(pw).then(function(h){
     if(h===ALBUM.passwordHash){
-      sessionStorage.setItem('ea-unlock-'+eaId,'1');
       document.getElementById('eaLock').style.display='none';
       document.getElementById('eaMain').style.display='block';
     }else{
@@ -207,14 +206,18 @@ document.addEventListener('keydown',function(e){ if(e.key==='Enter' && document.
 var EA_PAGES=[];
 function eaBuildPages(){
   var front=ALBUM.front, back=ALBUM.back, sheets=ALBUM.sheets;
+  if(!sheets && ALBUM.photos) sheets=ALBUM.photos;
+  var hasLinks=!!(sheets && sheets.length);
   if(ALBUM.dir){
     var d=ALBUM.dir.replace(/\/+$/,'');
     front=front||(d+'/front.jpg');
     back=back||(d+'/back.jpg');
-    sheets=[];
-    for(var i=1;i<=(ALBUM.count||0);i++){
-      var n=(ALBUM.pattern==='numbers') ? ((i<10?'0':'')+i+'.jpg') : ((2*i-1)+'-'+(2*i)+'.jpg');
-      sheets.push(d+'/'+n);
+    if(!hasLinks){
+      sheets=[];
+      for(var i=1;i<=(ALBUM.count||0);i++){
+        var n=(ALBUM.pattern==='numbers') ? ((i<10?'0':'')+i+'.jpg') : ((2*i-1)+'-'+(2*i)+'.jpg');
+        sheets.push(d+'/'+n);
+      }
     }
     ALBUM.front=front; ALBUM.back=back; ALBUM.sheets=sheets;
   } else {
