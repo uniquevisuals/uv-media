@@ -24,6 +24,9 @@ body{margin:0;font-family:sans-serif;padding:26px 14px 40px;color:#fff;min-heigh
 .ea-lock h2{color:#fff;margin:0 0 6px;font-size:20px}
 .ea-lock p{color:#c4b5fd;font-size:14px;margin:0 0 16px}
 .ea-lock input{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #4c2a85;background:#160a2a;color:#fff;font-size:16px;text-align:center}
+.ea-pw-wrap{position:relative}
+.ea-pw-wrap input{padding-right:48px}
+.ea-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:19px;cursor:pointer;padding:6px;line-height:1;color:#c4b5fd}
 .ea-lock button{width:100%;margin-top:12px;padding:12px;border:0;border-radius:10px;background:linear-gradient(90deg,#7c3aed,#ff8a2a);color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
 .ea-lock .err{color:#ff9c9c;font-size:13px;margin-top:10px;min-height:16px}
 .ea-back{display:block;margin-top:14px;color:#c4b5fd;font-size:14px;text-decoration:none}
@@ -84,7 +87,7 @@ body{margin:0;font-family:sans-serif;padding:26px 14px 40px;color:#fff;min-heigh
 <div class='ea-lock' id='eaLock' style='display:none'>
   <h2>🔒 Private Album</h2>
   <p>This album is password protected. Please enter the password.</p>
-  <input id='eaPw' type='password' placeholder='Password' autocomplete='off'/>
+  <div class='ea-pw-wrap'><input id='eaPw' type='password' placeholder='Password' autocomplete='off'/><button class='ea-eye' onclick='eaTogglePw(this)' type='button' aria-label='Show or hide password'>👁</button></div>
   <button onclick='eaUnlock()' type='button'>Open Album</button>
   <div class='err' id='eaPwErr'></div>
   <a class='ea-back' href='https://uvstudiogifts.github.io/'>&#8592; Back to UV Studio</a>
@@ -188,6 +191,7 @@ function eaSendFeedback(){
   if(txt){ msg+='Comment: '+txt; }
   window.open('https://wa.me/917010744548?text='+encodeURIComponent(msg),'_blank');
 }
+function eaTogglePw(btn){ var i=document.getElementById('eaPw'); if(!i) return; if(i.type==='password'){ i.type='text'; btn.textContent='🙈'; } else { i.type='password'; btn.textContent='👁'; } i.focus(); }
 function eaUnlock(){
   var pw=document.getElementById('eaPw').value;
   sha256hex(pw).then(function(h){
