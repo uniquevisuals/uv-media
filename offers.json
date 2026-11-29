@@ -1,0 +1,56 @@
+{
+ "offers": [
+  {
+   "id": "sample-giveaway",
+   "type": "giveaway",
+   "title": "Coming soon",
+   "description": "",
+   "prize": "",
+   "validFrom": "",
+   "validTo": "",
+   "image": "",
+   "link": "",
+   "media": "",
+   "mediaType": "image"
+  },
+  {
+   "id": "sample-combo",
+   "type": "combo",
+   "title": "Coming Soon",
+   "description": "",
+   "prize": "",
+   "validFrom": "",
+   "validTo": "",
+   "image": "",
+   "link": "",
+   "media": "",
+   "mediaType": "image"
+  },
+  {
+   "id": "sample-scratch",
+   "type": "scratch",
+   "title": "Website Launching Offer!",
+   "description": "🚀 WEBSITE LAUNCHING SPECIAL OFFER! 🚀\n\nWe’re excited to announce our brand-new website! 🎉 To celebrate our launch, we’re bringing you exclusive special offers for a limited period.\n\n✨ Special Launch Deals\n🔥 Exclusive Discounts\n🎁 Limited-Time Benefits\n\nDon't miss this opportunity! Grab your special offer before it expires.\n\n👉 Scratch it Now!\n\nOffer valid for a limited period only. Hurry up!",
+   "prize": "Get Flat 20% OFF on purchases above ₹500",
+   "validFrom": "2026-12-02",
+   "validTo": "2026-12-10",
+   "image": "",
+   "link": "",
+   "media": "",
+   "mediaType": "image"
+  },
+  {
+   "id": "sample-review",
+   "type": "review",
+   "title": "Google Review Offer",
+   "description": "⭐ Enjoy an exclusive offer! Share your valuable feedback by leaving us a Google Review and help us grow. Your review means a lot to us! ❤️",
+   "prize": "Share a screenshot of your review, and get 10% OFF on your purchase! 🎉  Terms & Conditions Apply.",
+   "validFrom": "",
+   "validTo": "",
+   "image": "",
+   "link": "https://g.page/r/CWupeZGlWkDsEAE/review",
+   "media": "",
+   "mediaType": "image"
+  }
+ ]
+}
