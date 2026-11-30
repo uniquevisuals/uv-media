@@ -1,4 +1,4 @@
-const C='uv-premium-uv-studio-s-premium-e-album-v1';
+const C='uv-premium-uv-studio-s-premium-e-album-v3';
 var CORE=["./index.html","./manifest.json","./icon-192.png","./icon-512.png","./apple-icon.png","./uv-logo.png","https://uniquevisuals.github.io/uv-media/premium-assets/jquery.min.js","https://uniquevisuals.github.io/uv-media/premium-assets/jquery-migrate.min.js","https://uniquevisuals.github.io/uv-media/premium-assets/turn.min.js","https://uniquevisuals.github.io/uv-media/premium-assets/scissor.min.js","https://uniquevisuals.github.io/uv-media/premium-assets/bgm.mp3","https://uniquevisuals.github.io/uv-media/premium-assets/page-turn.mp3"];
 self.addEventListener('install',function(e){ e.waitUntil((async function(){ var c=await caches.open(C); for(var i=0;i<CORE.length;i++){ try{ await c.add(CORE[i]); }catch(err){} } await self.skipWaiting(); })()); });
 self.addEventListener('activate',function(e){ e.waitUntil((async function(){ var ks=await caches.keys(); for(var i=0;i<ks.length;i++){ if(ks[i]!==C) await caches.delete(ks[i]); } await self.clients.claim(); })()); });
