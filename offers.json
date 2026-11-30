@@ -10,6 +10,7 @@
    "validTo": "",
    "image": "",
    "link": "",
+   "disabled": true,
    "media": "",
    "mediaType": "image"
   },
@@ -23,6 +24,7 @@
    "validTo": "",
    "image": "",
    "link": "",
+   "disabled": true,
    "media": "",
    "mediaType": "image"
   },
@@ -36,6 +38,7 @@
    "validTo": "2026-12-10",
    "image": "",
    "link": "",
+   "disabled": false,
    "media": "",
    "mediaType": "image"
   },
@@ -49,6 +52,7 @@
    "validTo": "",
    "image": "",
    "link": "https://g.page/r/CWupeZGlWkDsEAE/review",
+   "disabled": false,
    "media": "",
    "mediaType": "image"
   }
