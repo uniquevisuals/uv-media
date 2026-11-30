@@ -40,6 +40,13 @@
       "videoUrl": "https://uniquevisuals.github.io/uv-media/magic/ddd.mp4",
       "mindUrl": "https://uniquevisuals.github.io/uv-media/magic/mind/ddd.mind",
       "aspect": 0.6798
+    },
+    {
+      "id": "glass",
+      "name": "glass",
+      "videoUrl": "https://uniquevisuals.github.io/uv-media/magic/glass.mp4",
+      "mindUrl": "https://uniquevisuals.github.io/uv-media/magic/mind/glass.mind",
+      "aspect": 1.4971
     }
   ]
 }
