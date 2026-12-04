@@ -17,7 +17,7 @@
   {
    "id": "sample-combo",
    "type": "combo",
-   "title": "SAMPLE — Combo Offer",
+   "title": "Combo Offer",
    "description": "Sample description — Offer Maker-la edit pannunga.",
    "prize": "Sample combo details",
    "validFrom": "",
@@ -31,7 +31,7 @@
   {
    "id": "sample-scratch",
    "type": "scratch",
-   "title": "SAMPLE — Scratch Offer",
+   "title": "Scratch Card Offer",
    "description": "Sample description — Offer Maker-la edit pannunga.",
    "prize": "Sample scratch prize details",
    "validFrom": "",
