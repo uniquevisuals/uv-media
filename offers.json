@@ -12,7 +12,8 @@
    "link": "https://www.instagram.com/uvstudiogifts",
    "disabled": false,
    "media": "https://uniquevisuals.github.io/uv-media/offers/GC-offer-mug.jpg",
-   "mediaType": "image"
+   "mediaType": "image",
+   "proofRequired": true
   },
   {
    "id": "sample-combo",
