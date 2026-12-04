@@ -10,10 +10,9 @@
    "validTo": "2026-12-05",
    "image": "",
    "link": "https://www.instagram.com/uvstudiogifts",
-   "disabled": false,
+   "disabled": true,
    "media": "https://uniquevisuals.github.io/uv-media/offers/GC-offer-mug.jpg",
-   "mediaType": "image",
-   "proofRequired": true
+   "mediaType": "image"
   },
   {
    "id": "sample-combo",
