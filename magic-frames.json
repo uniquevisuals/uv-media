@@ -54,6 +54,12 @@
       "videoUrl": "https://uniquevisuals.github.io/uv-media/magic/dhashu.mp4",
       "mindUrl": "https://uniquevisuals.github.io/uv-media/magic/mind/dhashu.mind",
       "aspect": 0.6664
+    },
+    {
+      "name": "Diya Hello Demo",
+      "videoUrl": "https://uniquevisuals.github.io/uv-media/magic/diya-hello.mp4",
+      "mindUrl": "https://uniquevisuals.github.io/uv-media/magic/mind/diya-hello.mind",
+      "aspect": 0.564885
     }
   ]
 }
