@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UV Open Chat</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#150829;color:#f3efff;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+  #gate{position:fixed;inset:0;background:radial-gradient(120% 100% at 50% 0%,#3b1470 0%,#1c0b3d 55%,#12062a 100%);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+  #gate .card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:30px 24px;width:100%;max-width:360px;text-align:center;backdrop-filter:blur(10px);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  #gate .logo{font-size:44px;margin-bottom:6px}
+  #gate h1{font-size:24px;font-weight:800;letter-spacing:.3px}
+  #gate p{font-size:13.5px;color:#cdbcf5;margin:8px 0 20px;line-height:1.5}
+  #nameInput{width:100%;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:#fff;font-size:16px;outline:none;text-align:center}
+  #nameInput:focus{border-color:#a78bfa}
+  #joinBtn{width:100%;margin-top:14px;padding:14px;border:none;border-radius:14px;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 10px 24px rgba(124,58,237,.45)}
+  #joinBtn:active{transform:scale(.98)}
+  #app{display:none;flex-direction:column;height:100dvh}
+  header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(180deg,rgba(59,20,112,.97),rgba(40,12,80,.97));border-bottom:1px solid rgba(255,255,255,.12);flex:none}
+  header .avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#ec4899);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+  header .t{flex:1;min-width:0}
+  header .t b{font-size:16.5px;display:block}
+  header .t span{font-size:12px;color:#b7a6e8}
+  #meChip{font-size:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#e9e2ff;padding:7px 11px;border-radius:999px;cursor:pointer;flex:none;max-width:38vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #msgs{flex:1;overflow-y:auto;padding:14px 12px 8px;display:flex;flex-direction:column;gap:3px;background:radial-gradient(100% 60% at 50% 0%,#24104a 0%,#150829 60%)}
+  .row{display:flex;flex-direction:column;max-width:82%;margin-top:8px}
+  .row.me{align-self:flex-end;align-items:flex-end}
+  .row.other{align-self:flex-start;align-items:flex-start}
+  .nm{font-size:11.5px;font-weight:700;margin:0 6px 3px}
+  .bubble{padding:9px 12px;border-radius:16px;font-size:15px;line-height:1.45;word-break:break-word;box-shadow:0 4px 14px rgba(0,0,0,.28)}
+  .row.me .bubble{background:linear-gradient(135deg,#6d28d9,#7c3aed);color:#fff;border-bottom-right-radius:5px}
+  .row.other .bubble{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1);color:#f3efff;border-bottom-left-radius:5px}
+  .bubble .tm{display:block;text-align:right;font-size:10.5px;opacity:.65;margin-top:4px}
+  .bubble.media{padding:6px}
+  .bubble.media img,.bubble.media video{max-width:64vw;width:260px;border-radius:12px;display:block;background:#000}
+  .bubble.media .tm{padding:0 4px}
+  .waiting{font-size:13px;color:#d8ccff;padding:14px 10px;display:flex;align-items:center;gap:8px}
+  .spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:sp 0.8s linear infinite;flex:none}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  #emptyMsg{align-self:center;color:#8f7cc0;font-size:13.5px;margin-top:30px;text-align:center;line-height:1.6}
+  #bar{display:flex;align-items:flex-end;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:rgba(28,11,61,.98);border-top:1px solid rgba(255,255,255,.12);flex:none}
+  #attachBtn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-size:19px;cursor:pointer;flex:none}
+  #textBox{flex:1;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:11px 16px;color:#fff;font-size:15.5px;outline:none;max-height:110px;resize:none;font-family:inherit}
+  #textBox::placeholder{color:#9d8ac9}
+  #sendBtn{width:44px;height:44px;border-radius:50%;border:none;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;font-size:18px;cursor:pointer;flex:none;box-shadow:0 8px 18px rgba(124,58,237,.4)}
+  #sendBtn:disabled{opacity:.45;box-shadow:none}
+  #sendBtn:active{transform:scale(.95)}
+  #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#2c1656;border:1px solid rgba(255,255,255,.25);color:#fff;font-size:13.5px;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:88vw;text-align:center}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <div class="card">
+    <div class="logo">💬</div>
+    <h1>UV Open Chat</h1>
+    <p>Anyone with this link can join.<br>Just enter your name — no number, no password.</p>
+    <input id="nameInput" type="text" placeholder="Your name" maxlength="30" autocomplete="off">
+    <button id="joinBtn" type="button">Join Chat →</button>
+  </div>
+</div>
+
+<div id="app">
+  <header>
+    <div class="avatar">💬</div>
+    <div class="t"><b>UV Open Chat</b><span>Open room · photos, videos &amp; GIFs</span></div>
+    <button id="meChip" type="button" title="Change name"></button>
+  </header>
+  <div id="msgs"><div id="emptyMsg">Loading chat…</div></div>
+  <div id="bar">
+    <button id="attachBtn" type="button" title="Send photo, video or GIF">📎</button>
+    <textarea id="textBox" rows="1" placeholder="Type a message…"></textarea>
+    <button id="sendBtn" type="button" title="Send">➤</button>
+    <input id="fileInput" type="file" accept="image/*,video/*,.gif" hidden>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script type="importmap">
+{"imports":{
+  "firebase/app":"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js",
+  "firebase/firestore":"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"
+}}
+</script>
+
+<script type="module">
+import { initializeApp } from "firebase/app";
+import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, limitToLast, serverTimestamp } from "firebase/firestore";
+
+var FB_CONFIG = {
+    apiKey: "AIzaSyAImvsJ1C6b3QKL544QnwqFHArk6TsKtHg",
+    authDomain: "uv-studio-gifts.firebaseapp.com",
+    projectId: "uv-studio-gifts",
+    messagingSenderId: "267887543173",
+    appId: "1:267887543173:web:ec429ddc7cb66cda75faec",
+    measurementId: "G-LJETQ24XY4"
+  };
+
+const app = initializeApp(FB_CONFIG);
+const db = getFirestore(app);
+const msgsCol = collection(db, "chats", "openroom", "messages");
+
+const CHUNK = 600000;
+const MAX_VIDEO = 12 * 1024 * 1024;
+const MAX_GIF = 10 * 1024 * 1024;
+
+let myName = localStorage.getItem("uvOpenChatName") || "";
+const $ = (id) => document.getElementById(id);
+const gate = $("gate"), appEl = $("app"), msgsEl = $("msgs"), textBox = $("textBox");
+
+function toast(msg, ms) {
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), ms || 2600);
+}
+function nameColor(name) {
+  let h = 0; for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 360;
+  return "hsl(" + h + ",85%,72%)";
+}
+function fmtTime(ts) {
+  if (!ts) return "";
+  const d = ts.toDate ? ts.toDate() : new Date(ts);
+  return d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+}
+function nearBottom() { return msgsEl.scrollHeight - msgsEl.scrollTop - msgsEl.clientHeight < 160; }
+function scrollDown() { msgsEl.scrollTop = msgsEl.scrollHeight; }
+
+const mediaParts = new Map();
+const mediaState = new Map();
+function b64ToBlobUrl(b64, mime) {
+  const bin = atob(b64); const len = bin.length; const bytes = new Uint8Array(len);
+  for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+  return URL.createObjectURL(new Blob([bytes], { type: mime || "application/octet-stream" }));
+}
+function tryAssemble(mediaId) {
+  const st = mediaState.get(mediaId);
+  if (!st || st.url) return;
+  const parts = mediaParts.get(mediaId);
+  if (!parts || parts.size < st.total) return;
+  let b64 = "";
+  for (let i = 0; i < st.total; i++) b64 += parts.get(i);
+  st.url = b64ToBlobUrl(b64, st.mime);
+  const slot = msgsEl.querySelector('[data-media="' + mediaId + '"]');
+  if (slot) fillMedia(slot, st);
+}
+function fillMedia(slot, st) {
+  slot.innerHTML = "";
+  let el;
+  if ((st.mime || "").indexOf("video") === 0) {
+    el = document.createElement("video");
+    el.controls = true; el.playsInline = true; el.preload = "metadata";
+  } else {
+    el = document.createElement("img");
+    el.alt = "shared image"; el.loading = "lazy";
+  }
+  el.src = st.url;
+  slot.appendChild(el);
+}
+
+const rendered = new Set();
+function renderMessage(id, m) {
+  if (rendered.has(id)) return;
+  rendered.add(id);
+  const empty = $("emptyMsg"); if (empty) empty.remove();
+  const mine = m.name === myName;
+  const row = document.createElement("div");
+  row.className = "row " + (mine ? "me" : "other");
+  if (!mine) {
+    const nm = document.createElement("div");
+    nm.className = "nm"; nm.style.color = nameColor(m.name || "?");
+    nm.textContent = m.name || "Guest";
+    row.appendChild(nm);
+  }
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+  if (m.kind === "text") {
+    const span = document.createElement("span");
+    span.textContent = m.text || "";
+    bubble.appendChild(span);
+  } else {
+    bubble.classList.add("media");
+    const slot = document.createElement("div");
+    slot.dataset.media = id;
+    slot.innerHTML = '<div class="waiting"><div class="spin"></div>Loading media…</div>';
+    bubble.appendChild(slot);
+    mediaState.set(id, { total: m.chunks || 1, mime: m.mime || "", url: null });
+    if (!mediaParts.has(id)) mediaParts.set(id, new Map());
+    tryAssemble(id);
+  }
+  const tm = document.createElement("span");
+  tm.className = "tm"; tm.textContent = fmtTime(m.ts);
+  bubble.appendChild(tm);
+  row.appendChild(bubble);
+  const stick = nearBottom();
+  msgsEl.appendChild(row);
+  if (stick || mine) scrollDown();
+}
+
+let listening = false;
+function startListening() {
+  if (listening) return; listening = true;
+  const q = query(msgsCol, orderBy("ts"), limitToLast(300));
+  onSnapshot(q, (snap) => {
+    snap.docChanges().forEach((ch) => {
+      if (ch.type !== "added") return;
+      const m = ch.doc.data();
+      if (m.kind === "part") {
+        if (!mediaParts.has(m.partOf)) mediaParts.set(m.partOf, new Map());
+        mediaParts.get(m.partOf).set(m.idx, m.data);
+        tryAssemble(m.partOf);
+      } else {
+        renderMessage(ch.doc.id, m);
+      }
+    });
+    const empty = $("emptyMsg");
+    if (empty && !rendered.size) empty.textContent = "No messages yet — say hello! 👋";
+  }, (err) => {
+    const empty = $("emptyMsg");
+    if (empty) empty.textContent = "Could not connect. Check internet and try again.";
+  });
+}
+
+function fileToB64(file) {
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(String(r.result).split(",")[1]);
+    r.onerror = rej;
+    r.readAsDataURL(file);
+  });
+}
+function compressImage(file) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const max = 1280;
+      let w = img.naturalWidth, h = img.naturalHeight;
+      const scale = Math.min(1, max / Math.max(w, h));
+      w = Math.round(w * scale); h = Math.round(h * scale);
+      const c = document.createElement("canvas"); c.width = w; c.height = h;
+      c.getContext("2d").drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      res(c.toDataURL("image/jpeg", 0.82).split(",")[1]);
+    };
+    img.onerror = rej;
+    img.src = url;
+  });
+}
+async function sendMediaB64(kind, mime, b64) {
+  const total = Math.max(1, Math.ceil(b64.length / CHUNK));
+  const ref = await addDoc(msgsCol, { name: myName, kind, mime, chunks: total, ts: serverTimestamp() });
+  for (let i = 0; i < total; i++) {
+    await addDoc(msgsCol, { kind: "part", partOf: ref.id, idx: i, data: b64.slice(i * CHUNK, (i + 1) * CHUNK), ts: serverTimestamp() });
+  }
+}
+let sending = false;
+async function handleFile(file) {
+  if (!file || sending) return;
+  const type = file.type || "";
+  const isGif = type === "image/gif" || /\.gif$/i.test(file.name);
+  const isVideo = type.indexOf("video") === 0;
+  const isImage = type.indexOf("image") === 0;
+  if (!isGif && !isVideo && !isImage) { toast("That file type is not supported."); return; }
+  if (isVideo && file.size > MAX_VIDEO) { toast("Video is too big — max 12 MB for chat sharing."); return; }
+  if (isGif && file.size > MAX_GIF) { toast("GIF is too big — max 10 MB."); return; }
+  sending = true; $("sendBtn").disabled = true;
+  toast(isVideo ? "Sending video… big files take a few seconds ⏳" : "Sending… ⏳", 4000);
+  try {
+    if (isGif) await sendMediaB64("gif", "image/gif", await fileToB64(file));
+    else if (isVideo) await sendMediaB64("video", type, await fileToB64(file));
+    else await sendMediaB64("image", "image/jpeg", await compressImage(file));
+  } catch (e) { toast("Send failed — check internet and try again."); }
+  sending = false; $("sendBtn").disabled = false;
+}
+async function sendText() {
+  const text = textBox.value.trim();
+  if (!text || sending) return;
+  textBox.value = ""; textBox.style.height = "auto";
+  try { await addDoc(msgsCol, { name: myName, kind: "text", text, ts: serverTimestamp() }); }
+  catch (e) { toast("Send failed — check internet and try again."); textBox.value = text; }
+}
+
+function enterChat() {
+  gate.style.display = "none";
+  appEl.style.display = "flex";
+  $("meChip").textContent = "👤 " + myName;
+  startListening();
+  textBox.focus();
+}
+function join() {
+  const v = $("nameInput").value.trim();
+  if (!v) { toast("Please enter your name 🙂"); return; }
+  myName = v;
+  localStorage.setItem("uvOpenChatName", myName);
+  enterChat();
+}
+$("joinBtn").addEventListener("click", join);
+$("nameInput").addEventListener("keydown", (e) => { if (e.key === "Enter") join(); });
+$("meChip").addEventListener("click", () => {
+  const v = prompt("Your name:", myName);
+  if (v && v.trim()) { myName = v.trim(); localStorage.setItem("uvOpenChatName", myName); $("meChip").textContent = "👤 " + myName; }
+});
+$("sendBtn").addEventListener("click", sendText);
+textBox.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendText(); } });
+textBox.addEventListener("input", () => { textBox.style.height = "auto"; textBox.style.height = Math.min(110, textBox.scrollHeight) + "px"; });
+$("attachBtn").addEventListener("click", () => $("fileInput").click());
+$("fileInput").addEventListener("change", (e) => { handleFile(e.target.files[0]); e.target.value = ""; });
+
+if (myName) { $("nameInput").value = myName; enterChat(); }
+</script>
+</body>
+</html>
